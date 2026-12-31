@@ -1,7 +1,8 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
 	"extends": [
-		"config:best-practices"
+		"config:best-practices",
+		"group:allNonMajor"
 	],
 	"labels": [
 		"dependencies"
@@ -15,8 +16,16 @@
 		]
 	},
 	"automergeSchedule": [
-		"* 0-6 * * *"
+		"* 0-5 * * *"
 	],
+	"lockFileMaintenance": {
+		"automerge": true,
+		"enabled": true,
+		"minimumReleaseAge": null,
+		"schedule": [
+			"* 0-3 * * *"
+		]
+	},
 	"timezone": "Europe/Berlin",
 	"osvVulnerabilityAlerts": true,
 	"dependencyDashboard": {
@@ -33,6 +42,25 @@
 			"addLabels": [
 				"major-update"
 			]
+		},
+		{
+			"automerge": true,
+			"description": "Patches arrive in their own PR. group:allNonMajor would put them in one PR with the minors, and a group only automerges when every update in it may. The groupSlug keeps this group off allNonMajor's all-minor-patch branch. Packages in 0.x stay in the non-major PR: any version there can break.",
+			"groupName": "Patches",
+			"groupSlug": "patch",
+			"matchCurrentVersion": "!/^0/",
+			"matchUpdateTypes": [
+				"patch"
+			]
+		},
+		{
+			"description": "Renovate never gives digest updates a timestamp for the stability-days status, so it stays pending forever.",
+			"matchUpdateTypes": [
+				"digest"
+			],
+			"groupName": "Digests",
+			"minimumReleaseAgeBehaviour": "timestamp-optional",
+			"automerge": true
 		},
 		{
 			"description": "Keep ExcaliDash in lockstep. The images carry no (backend) or the wrong (frontend) source label, so point Renovate at the real repo for release notes.",
@@ -56,15 +84,6 @@
 				"docker.io/library/postgres"
 			],
 			"changelogUrl": "https://www.postgresql.org/docs/release/{{#if newVersion}}{{{newVersion}}}{{else}}{{{currentVersion}}}{{/if}}/"
-		},
-		{
-			"description": "Renovate never gives digest updates a timestamp for the stability-days status, so it stays pending forever.",
-			"matchUpdateTypes": [
-				"digest"
-			],
-			"groupName": "Digests",
-			"minimumReleaseAgeBehaviour": "timestamp-optional",
-			"automerge": true
 		}
 	]
 }
