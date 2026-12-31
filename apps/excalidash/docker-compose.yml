@@ -16,8 +16,10 @@ services:
       - BACKUP_DIR=/app/backups
       - BACKUP_RETENTION_DAYS=14
     volumes:
-      - /mnt/data/apps/excalidash/prisma:/app/prisma
-      - /mnt/data/backups/excalidash:/app/backups
+      - data:/app/prisma
+      # The image has no /app/backups, so Docker creates this volume owned by root.
+      # The backend runs as uid 1001: chown a new volume to 1001 or backups fail.
+      - backups:/app/backups
     networks:
       - excalidash-network
     healthcheck:
@@ -42,3 +44,7 @@ services:
 networks:
   excalidash-network:
     driver: bridge
+
+volumes:
+  data:
+  backups:

@@ -8,10 +8,13 @@ services:
         limits:
           memory: 1000M
     volumes:
-      - /mnt/data/apps/mealie:/app/data/
+      - data:/app/data/
     environment:
       ALLOW_SIGNUP: "false"
       PUID: 1000
       PGID: 1000
       TZ: Europe/Berlin
       BASE_URL: https://mealie.yeahjack.dpdns.org
+
+volumes:
+  data:
