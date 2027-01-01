@@ -1,0 +1,21 @@
+services:
+  cloudflared:
+    image: docker.io/cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      # Public hostnames are configured in Cloudflare, not here.
+      - TUNNEL_TOKEN=${TUNNEL_TOKEN}
+      - TUNNEL_METRICS=127.0.0.1:20241
+    networks:
+      - dokploy-network
+    healthcheck:
+      test: [ "CMD", "cloudflared", "tunnel", "ready" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  # Created by Dokploy. Traefik is reachable on it as dokploy-traefik.
+  dokploy-network:
+    external: true
