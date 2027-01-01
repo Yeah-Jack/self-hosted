@@ -22,8 +22,6 @@ services:
       - broker
       - gotenberg
       - tika
-    ports:
-      - "8000:8000"
     volumes:
       - data:/usr/src/paperless/data
       - media:/usr/src/paperless/media
@@ -38,6 +36,9 @@ services:
       - PAPERLESS_SECRET_KEY=${PAPERLESS_SECRET_KEY}
       - PAPERLESS_OCR_LANGUAGE=deu+eng
       - PAPERLESS_TIME_ZONE=Europe/Berlin
+      # Paperless rejects requests for any other hostname once this is set.
+      - PAPERLESS_URL=${PAPERLESS_URL}
+      - PAPERLESS_PROXY_SSL_HEADER=["HTTP_X_FORWARDED_PROTO", "https"]
   gotenberg:
     image: docker.io/gotenberg/gotenberg:8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
     restart: unless-stopped
