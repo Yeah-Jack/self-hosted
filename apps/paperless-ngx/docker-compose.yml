@@ -40,7 +40,7 @@ services:
       - PAPERLESS_URL=${PAPERLESS_URL}
       - PAPERLESS_PROXY_SSL_HEADER=["HTTP_X_FORWARDED_PROTO", "https"]
   gotenberg:
-    image: docker.io/gotenberg/gotenberg:8.40.0@sha256:53073e798c8ef39ea2187e44cb67bab77894ea2509100b94c4fe3b461f7b2996
+    image: docker.io/gotenberg/gotenberg:9.19.1@sha256:ddb764b02da417ecd8c89189d8898779069052ebda192d3db8645df07aaa072d
     restart: unless-stopped
     command:
       - "gotenberg"
